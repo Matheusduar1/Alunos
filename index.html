@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Ajusta a largura e escala da página em telas menores -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota alunos</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- Scripts com defer executam após o HTML carregar por completo e na ordem declarada -->
+    <!-- Model (dados em JSON + regras) -->
+    <script src="./js/models/alunos.js" defer></script>
+    <script src="./js/models/aluno-model.js" defer></script>
+    <!-- Views -->
+    <script src="./js/views/tabela-alunos-view.js" defer></script>
+    <script src="./js/views/form-aluno-view.js" defer></script>
+    <script src="./js/views/filtro-view.js" defer></script>
+    <!-- Controller -->
+    <script src="./js/controllers/aluno-controller.js" defer></script>
+    <script src="./js/controllers/consultar-alunos.js" defer></script>
+    <!-- Inicialização -->
+    <script src="./js/app.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1 class="container">Notas</h1>
+    </header>
+
+    <main class="container">
+        <section class="secao" aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Lista de alunos</h2>
+
+            <!-- Área de filtros (elemento <search>) por nome e por situação (aprovados/reprovados) -->
+            <search class="filtros">
+                <p class="campo">
+                    <label for="filtrar-tabela">Filtrar por nome:</label>
+                    <input type="search" id="filtrar-tabela" placeholder="Digite o nome do aluno">
+                </p>
+                <p class="campo">
+                    <label for="filtrar-situacao">Situação:</label>
+                    <select id="filtrar-situacao">
+                        <option value="todos">Todos</option>
+                        <option value="aprovados">Aprovados</option>
+                        <option value="reprovados">Reprovados</option>
+                    </select>
+                </p>
+            </search>
+
+            <!-- Ação que monta a tabela a partir dos dados em JSON (ConsultarAlunosController) -->
+            <p class="acoes-tabela">
+                <button type="button" id="btnConsultarAluno" class="btn-consultar">Consultar alunos</button>
+            </p>
+
+            <table id="tabela-alunos">
+                <thead>
+                    <tr>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Trabalho</th>
+                        <th scope="col">Prova</th>
+                        <th scope="col">Média</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Linhas geradas pela TabelaAlunosView a partir dos dados em JSON (js/models/alunos.js) ao clicar em "Consultar alunos" -->
+                </tbody>
+            </table>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-cadastro">
+            <h2 id="titulo-cadastro">Cadastro de aluno</h2>
+
+            <!-- Única div mantida: contêiner genérico de região viva para mensagens de validação -->
+            <div id="divMensagens" role="status" aria-live="polite"></div>
+
+            <!-- Formulário de cadastro (validação personalizada feita via AlunoModel.validar e AlunoController) -->
+            <form id="frmAluno" novalidate>
+                <fieldset class="grupo-campos">
+                    <legend>Dados e notas do aluno</legend>
+
+                    <p class="campo">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Informe o nome do aluno" required>
+                    </p>
+                    <p class="campo">
+                        <label for="trabalho">Nota trabalho:</label>
+                        <input type="number" id="trabalho" name="trabalho" step="0.1" min="0" max="10"
+                            placeholder="Nota do trabalho" required>
+                    </p>
+                    <p class="campo">
+                        <label for="prova">Nota prova:</label>
+                        <input type="number" id="prova" name="prova" step="0.1" min="0" max="10"
+                            placeholder="Nota da prova" required>
+                    </p>
+                </fieldset>
+
+                <p class="acoes-form">
+                    <button type="submit" id="btnSalvarAluno" class="btn-salvar">Salvar</button>
+                </p>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

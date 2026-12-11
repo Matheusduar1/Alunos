@@ -1,0 +1,264 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: #f5f2eb;
+    color: #2d2a26;
+}
+
+header {
+    background-color: #2f3e34;
+    color: #ffffff;
+    border-bottom: 4px solid #d4941e;
+    padding: 16px 0;
+    margin-bottom: 28px;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.container {
+    width: 92%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.secao {
+    background-color: #ffffff;
+    border: 1px solid #e2ddd2;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 19px;
+    font-weight: bold;
+    color: #2f3e34;
+    border-left: 4px solid #d4941e;
+    padding-left: 10px;
+    margin-bottom: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border-bottom: 1px solid #e5dfd3;
+    padding: 10px;
+    font-size: 14px;
+    text-align: left;
+}
+
+thead th {
+    background-color: #2f3e34;
+    color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #faf8f3;
+}
+
+tbody tr:hover {
+    background-color: #f2ece0;
+}
+
+.td-nome {
+    font-weight: bold;
+    color: #2d2a26;
+}
+
+.td-trabalho,
+.td-prova,
+.td-media {
+    text-align: center;
+}
+
+.td-acoes {
+    text-align: center;
+    width: 95px;
+}
+
+/* Destaque em vermelho para linhas de alunos reprovados (média abaixo de 7) */
+tbody tr.aluno-reprovado {
+    background-color: #fde2e2;
+    color: #8c1d1d;
+}
+
+tbody tr.aluno-reprovado:hover {
+    background-color: #fbd1d1;
+}
+
+tbody tr.aluno-reprovado .td-nome {
+    color: #8c1d1d;
+}
+
+.btn-excluir {
+    background-color: #c93b3b;
+    color: #ffffff;
+    border: none;
+    font-family: inherit;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 13px;
+}
+
+.btn-excluir:hover {
+    background-color: #a52a2a;
+}
+
+.grupo-campos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    background-color: #faf8f3;
+    border: 1px solid #e2ddd2;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.grupo-campos legend {
+    font-size: 14px;
+    font-weight: bold;
+    color: #2f3e34;
+    padding: 0 8px;
+}
+
+.campo {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #4a453e;
+}
+
+.campo input {
+    border: 1px solid #cfc8ba;
+    border-radius: 5px;
+    background-color: #ffffff;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #2d2a26;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #d4941e;
+}
+
+.acoes-form {
+    text-align: right;
+}
+
+.btn-salvar {
+    background-color: #2f3e34;
+    color: #ffffff;
+    border: none;
+    font-family: inherit;
+    padding: 9px 28px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-salvar:hover {
+    background-color: #415548;
+}
+
+#divMensagens {
+    margin-bottom: 12px;
+}
+
+.alert {
+    padding: 10px 14px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.alert-warning {
+    background-color: #fff4d6;
+    color: #7a5200;
+    border: 1px solid #f0d28a;
+    border-left: 4px solid #d4941e;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    background-color: #faf8f3;
+    border: 1px solid #e2ddd2;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.campo select {
+    border: 1px solid #cfc8ba;
+    border-radius: 5px;
+    background-color: #ffffff;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #2d2a26;
+}
+
+.campo select:focus {
+    outline: none;
+    border-color: #d4941e;
+}
+
+/* Classe aplicada pelo filtro JS para ocultar linhas que não correspondem à busca */
+.invisivel {
+    display: none;
+}
+
+
+/* Botão que consulta os alunos a partir dos dados em JSON */
+.acoes-tabela {
+    margin-bottom: 16px;
+}
+
+.btn-consultar {
+    background-color: #fff4d6;
+    color: #7a5200;
+    border: 1px solid #d4941e;
+    font-family: inherit;
+    padding: 9px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-consultar:hover {
+    background-color: #f0d28a;
+}
+
+/* Linha exibida quando não há alunos para mostrar */
+.td-vazio {
+    text-align: center;
+    color: #7a7368;
+    font-style: italic;
+}
